@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kapiyo 1.0.0\n"
+"Project-Id-Version: Kapiyo 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kapiyo\n"
 "POT-Creation-Date: 2026-12-04 10:36+0000\n"
 "MIME-Version: 1.0\n"
@@ -1451,6 +1451,14 @@ msgstr ""
 #. translators: %d: number of badges
 #: includes/pdf.php:567
 msgid "For a PDF file, choose \"Save as PDF\" in the print dialog. Scale must be 100%."
+msgstr ""
+
+#: includes/pdf.php
+msgid "Download PDF gives one badge per A6 page. To print on A4, use Print at 100% scale."
+msgstr ""
+
+#: includes/pdf.php
+msgid "Download PDF"
 msgstr ""
 
 #. translators: %d: number of badges

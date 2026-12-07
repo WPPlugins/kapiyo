@@ -24,6 +24,15 @@ function wpeg_has_dompdf() {
 	return class_exists( 'Dompdf\Dompdf' );
 }
 
+/**
+ * Name badges open as a print preview first. With Dompdf, ?format=pdf downloads
+ * the PDF file (one badge per A6 page); the preview links to it.
+ */
+function wpeg_badges_want_pdf() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view choice only.
+	return wpeg_has_dompdf() && isset( $_GET['format'] ) && 'pdf' === $_GET['format'];
+}
+
 /** ?format=print asks for the print page even when Dompdf is available. */
 function wpeg_wants_print() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- view choice only.
@@ -286,6 +295,8 @@ function wpeg_print_toolbar_css() {
 		. '.wpeg-pt__opts label{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:6px;cursor:pointer;font-size:13px;color:#2B3345}'
 		. '.wpeg-pt__opts input{margin:0;accent-color:' . $primary . '}'
 		. '.wpeg-pt__opts label:has(input:checked){background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.12)}'
+		. '.wpeg-pt__btn--alt{display:inline-flex;align-items:center;background:#fff;color:' . $primary . ';box-shadow:inset 0 0 0 1px #C9CFDC;text-decoration:none}'
+		. '.wpeg-pt__btn--alt:hover{background:#F1F3F6}'
 		. '@media print{.wpeg-pt{display:none}}';
 }
 
@@ -397,7 +408,7 @@ function wpeg_handle_badges() {
 	do_action( 'wpeg_before_badges', $posts );
 
 	nocache_headers();
-	if ( wpeg_wants_print() ) {
+	if ( ! wpeg_badges_want_pdf() ) {
 		header( 'Content-Type: text/html; charset=utf-8' );
 		echo wpeg_badges_html( $posts, 'print' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		exit;
@@ -485,6 +496,11 @@ function wpeg_badges_html( array $posts, $mode = 'pdf' ) {
 		$css .= '@media print{.stage{padding:0}}';
 	} else {
 		$css .= '@page{margin:0}.badge{page-break-after:always}.badge.last{page-break-after:auto}';
+		// Dompdf rounds a box exactly as tall as the page onto a second page. The card is 0.5 mm
+		// shorter; the label keeps its place, and the page shows the label colour in the gap.
+		$css .= 'html,body{background:' . $accent . '}.badge{height:148mm}';
+		// Dompdf does not centre text with line-height; padding places the label text in the middle of the strip.
+		$css .= '.b-label{bottom:auto;top:135.5mm;height:auto;line-height:1;padding:4.4mm 0 4.6mm}';
 	}
 
 	$titles = array();
@@ -557,6 +573,9 @@ function wpeg_badges_html( array $posts, $mode = 'pdf' ) {
 	$opts  = '<div class="wpeg-pt__opts" role="radiogroup" aria-label="' . esc_attr__( 'Paper', 'kapiyo' ) . '">'
 		. '<label><input type="radio" name="wpeg-layout" value="a4" checked> ' . esc_html__( 'A4, 4 badges per page (A6)', 'kapiyo' ) . '</label>'
 		. '<label><input type="radio" name="wpeg-layout" value="card"> ' . esc_html__( 'Card printer', 'kapiyo' ) . '</label></div>';
+	if ( wpeg_has_dompdf() ) {
+		$opts .= '<a class="wpeg-pt__btn wpeg-pt__btn--alt" href="' . esc_url( add_query_arg( 'format', 'pdf' ) ) . '">' . esc_html__( 'Download PDF', 'kapiyo' ) . '</a>';
+	}
 
 	$html  = '<!DOCTYPE html><html ' . get_language_attributes() . '><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">';
 	$html .= '<title>' . esc_html( wpeg_badge_file_title( $posts ) ) . '</title>' . wpeg_doc_style( $css ) . '</head><body>';
@@ -564,7 +583,9 @@ function wpeg_badges_html( array $posts, $mode = 'pdf' ) {
 		/* translators: %d: number of badges */
 		sprintf( _n( '%d name badge', '%d name badges', $count, 'kapiyo' ), $count ),
 		__( 'Print', 'kapiyo' ),
-		__( 'For a PDF file, choose "Save as PDF" in the print dialog. Scale must be 100%.', 'kapiyo' ),
+		wpeg_has_dompdf()
+			? __( 'Download PDF gives one badge per A6 page. To print on A4, use Print at 100% scale.', 'kapiyo' )
+			: __( 'For a PDF file, choose "Save as PDF" in the print dialog. Scale must be 100%.', 'kapiyo' ),
 		$opts
 	);
 	$html .= '<main class="stage">';

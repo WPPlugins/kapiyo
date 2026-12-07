@@ -4,7 +4,7 @@ Tags: event registration, check-in, qr code, name badge, certificate
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,10 +104,17 @@ Privacy policy: https://policies.google.com/privacy
 
 == Changelog ==
 
+= 1.0.1 =
+* Name badges now always open as a print preview first. When a PDF library is available (for example with Kapiyo Pro), the preview has a Download PDF button.
+* Fixed: in PDF files each badge spilled onto a second page.
+
 = 1.0.0 =
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Name badges open as a preview first, and PDF badges no longer spill onto a second page.
 
 = 1.0.0 =
 First public release.
