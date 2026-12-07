@@ -1,0 +1,826 @@
+/* Kapiyo – front end
+ * All rules live under .wpeg; fields are reset so theme styles do not leak in. */
+
+.wpeg {
+	--wpeg-primary: #14213D;
+	--wpeg-accent: #B8892B;
+	--wpeg-ink: #1B2232;
+	--wpeg-muted: #5B6478;
+	--wpeg-line: #D5DBE5;
+	--wpeg-paper: #FFFFFF;
+	--wpeg-danger: #B42318;
+	--wpeg-success: #1F7A4D;
+	--wpeg-warning: #B54708;
+	--wpeg-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+	--wpeg-radius: 10px;
+	--wpeg-notch: 14px;
+	color: var(--wpeg-ink);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+}
+.wpeg *, .wpeg *::before, .wpeg *::after { box-sizing: border-box; }
+.wpeg :where(p, h1, h2, h3) { margin: 0; padding: 0; letter-spacing: normal; text-transform: none; }
+.wpeg a { color: inherit; }
+.wpeg [hidden] { display: none !important; }
+
+.wpeg-scan, .wpeg-scan * { box-sizing: border-box; }
+
+/* ------------------------------------------------------------------ */
+/* Full-screen template (templates/canvas.php)                        */
+/* ------------------------------------------------------------------ */
+
+body.wpeg-canvas {
+	margin: 0;
+	min-height: 100vh;
+	background: #ECEEF2;
+	background-image: radial-gradient(circle at 50% -20%, #FFFFFF 0%, rgba(255, 255, 255, 0) 60%);
+	color: #1B2232;
+}
+body.wpeg-canvas--scan { background: #0D1424; }
+.wpeg-canvas__main {
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 40px 20px 28px;
+	box-sizing: border-box;
+}
+.admin-bar .wpeg-canvas__main { min-height: calc(100vh - 32px); }
+.wpeg-canvas__main > .wpeg-reg,
+.wpeg-canvas__main > .wpeg-notice { width: 100%; margin: 0 auto; }
+.wpeg-canvas__foot { margin-top: 28px; font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wpeg-canvas__foot a { color: #5B6478; text-decoration: none; }
+.wpeg-canvas__foot a:hover { color: #1B2232; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .wpeg-canvas__main { justify-content: flex-start; padding: 16px 12px 24px; } }
+
+/* ------------------------------------------------------------------ */
+/* Notice box                                                         */
+/* ------------------------------------------------------------------ */
+
+.wpeg-notice {
+	max-width: 560px;
+	margin: 32px auto;
+	padding: 24px 28px;
+	background: var(--wpeg-paper);
+	border: 1px solid var(--wpeg-line);
+	border-left: 4px solid var(--wpeg-primary);
+	border-radius: var(--wpeg-radius);
+}
+.wpeg-notice--danger { border-left-color: var(--wpeg-danger); }
+.wpeg-notice--warning { border-left-color: var(--wpeg-warning); }
+.wpeg-notice__title { font-weight: 650; font-size: 18px; }
+.wpeg-notice__text { color: var(--wpeg-muted); margin-top: 4px; }
+.wpeg-notice .wpeg-button { margin-top: 16px; }
+/* Notice box on the door page (dark background) */
+body.wpeg-canvas--scan .wpeg-notice { background: #172036; border-color: rgba(255, 255, 255, .1); border-left-color: var(--wpeg-accent); color: #fff; }
+body.wpeg-canvas--scan .wpeg-notice__text { color: rgba(255, 255, 255, .7); }
+
+/* ------------------------------------------------------------------ */
+/* Ticket: stub + form                                                */
+/* ------------------------------------------------------------------ */
+
+.wpeg-reg { max-width: 940px; margin: 40px auto; }
+.wpeg-ticket {
+	--wpeg-tooth: 7px;
+	display: grid;
+	grid-template-columns: minmax(240px, 36%) 1fr;
+	filter: drop-shadow(0 1px 1px rgba(16, 24, 40, .06)) drop-shadow(0 12px 28px rgba(16, 24, 40, .10));
+}
+
+.wpeg-stub {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
+	padding: 36px 36px 32px;
+	background: var(--wpeg-primary);
+	color: #fff;
+	border-radius: var(--wpeg-radius) 0 0 var(--wpeg-radius);
+	/* Half-circle notches on the right edge */
+	-webkit-mask:
+		radial-gradient(circle var(--wpeg-notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle var(--wpeg-notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+	        mask:
+		radial-gradient(circle var(--wpeg-notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle var(--wpeg-notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+	overflow: hidden;
+}
+/* Perforation */
+.wpeg-stub::after {
+	content: "";
+	position: absolute;
+	top: calc(var(--wpeg-notch) + 8px);
+	bottom: calc(var(--wpeg-notch) + 8px);
+	right: 0;
+	width: 2px;
+	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .35) 0 6px, transparent 6px 12px);
+}
+
+.wpeg-stub__org { font-size: 14px; opacity: .72; }
+.wpeg-stub__title {
+	margin-top: 10px !important;
+	font-family: var(--wpeg-serif);
+	font-weight: 400;
+	font-size: clamp(26px, 3.2vw, 34px);
+	line-height: 1.15;
+	color: #fff;
+	text-wrap: balance;
+}
+.wpeg-stub__date { display: grid; line-height: 1.25; }
+.wpeg-stub__day {
+	font-family: var(--wpeg-serif);
+	font-size: 92px;
+	line-height: .9;
+	color: var(--wpeg-accent);
+	font-variant-numeric: lining-nums;
+	margin-left: -4px;
+}
+.wpeg-stub__month { margin-top: 10px; font-size: 18px; font-weight: 600; }
+.wpeg-stub__weekday { font-size: 15px; opacity: .78; }
+.wpeg-stub__place {
+	margin-top: 18px !important;
+	padding-top: 14px;
+	border-top: 1px solid rgba(255, 255, 255, .18);
+	font-size: 15px;
+	opacity: .9;
+}
+
+/* Stamp printed on the stub when registration is complete */
+.wpeg-stub__stamp {
+	position: absolute;
+	right: 30px;
+	top: 46%;
+	padding: 6px 14px 5px;
+	border: 2px solid var(--wpeg-accent);
+	border-radius: 6px;
+	color: var(--wpeg-accent);
+	font-family: var(--wpeg-serif);
+	font-size: 20px;
+	letter-spacing: .08em;
+	transform: rotate(-9deg) scale(1.6);
+	opacity: 0;
+	pointer-events: none;
+}
+.wpeg-reg.is-done .wpeg-stub__stamp {
+	opacity: .95;
+	transform: rotate(-9deg) scale(1);
+	transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), opacity .2s ease;
+}
+
+.wpeg-panel {
+	background: var(--wpeg-paper);
+	padding: 40px 44px 36px;
+	border-radius: 0 var(--wpeg-radius) var(--wpeg-radius) 0;
+	-webkit-mask:
+		radial-gradient(circle var(--wpeg-notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle var(--wpeg-notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+	        mask:
+		radial-gradient(circle var(--wpeg-notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+		radial-gradient(circle var(--wpeg-notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.wpeg-panel__title { font-size: 22px; font-weight: 650; line-height: 1.3; color: var(--wpeg-ink); }
+.wpeg-panel__lead { margin-top: 6px !important; color: var(--wpeg-muted); font-size: 15px; max-width: 46ch; }
+
+/* ------------------------------------------------------------------ */
+/* Form                                                                 */
+/* ------------------------------------------------------------------ */
+
+.wpeg-form { display: grid; gap: 18px; }
+.wpeg-form .wpeg-panel__lead { margin-bottom: 6px !important; }
+.wpeg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wpeg-field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.wpeg-field > label { font-size: 14px; font-weight: 600; color: var(--wpeg-ink); }
+.wpeg-optional { font-weight: 400; color: var(--wpeg-muted); }
+
+.wpeg .wpeg-input {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 48px;
+	margin: 0;
+	padding: 0 14px;
+	font: inherit;
+	font-size: 16px; /* prevents iOS zoom */
+	color: var(--wpeg-ink);
+	background: #fff;
+	border: 1px solid var(--wpeg-line);
+	border-radius: 8px;
+	box-shadow: none;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+.wpeg select.wpeg-input {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235B6478' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	cursor: pointer;
+}
+.wpeg select.wpeg-input:invalid { color: var(--wpeg-muted); }
+.wpeg select.wpeg-input option { color: var(--wpeg-ink); }
+.wpeg .wpeg-input:hover { border-color: #AEB7C6; }
+.wpeg .wpeg-input:focus {
+	outline: none;
+	border-color: var(--wpeg-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wpeg-primary) 18%, transparent);
+}
+.wpeg-field.has-error .wpeg-input { border-color: var(--wpeg-danger); }
+.wpeg-field.has-error .wpeg-input:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--wpeg-danger) 18%, transparent); }
+.wpeg-field__error { font-size: 13px; color: var(--wpeg-danger); min-height: 0; }
+.wpeg-field__error:empty { display: none; }
+
+.wpeg-field--check {
+	grid-template-columns: 22px 1fr;
+	column-gap: 12px;
+	align-items: start;
+	padding-top: 4px;
+}
+.wpeg-field--check input {
+	width: 20px;
+	height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--wpeg-primary);
+}
+.wpeg-field--check label { font-size: 14px; font-weight: 400; color: var(--wpeg-muted); line-height: 1.5; }
+.wpeg-field--check label a { color: var(--wpeg-primary); font-weight: 600; text-underline-offset: 2px; }
+.wpeg-field--check .wpeg-field__error { grid-column: 2; }
+
+.wpeg-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+
+.wpeg-form__error {
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #FEF3F2;
+	color: var(--wpeg-danger);
+	font-size: 14px;
+}
+.wpeg-form__error:empty { display: none; }
+
+.wpeg .wpeg-button {
+	-webkit-appearance: none;
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 52px;
+	margin: 4px 0 0;
+	padding: 0 22px;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	color: #fff;
+	background: var(--wpeg-primary);
+	border: 0;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color .15s ease, transform .1s ease;
+}
+.wpeg .wpeg-button:hover { background: color-mix(in srgb, var(--wpeg-primary) 86%, #fff); color: #fff; }
+.wpeg .wpeg-button:active { transform: translateY(1px); }
+.wpeg .wpeg-button:focus-visible { outline: 3px solid var(--wpeg-accent); outline-offset: 2px; }
+.wpeg .wpeg-button[disabled] { opacity: .7; cursor: progress; }
+.wpeg .wpeg-button--inline { width: auto; min-height: 44px; }
+.wpeg-button.is-loading::before {
+	content: "";
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, .35);
+	border-top-color: #fff;
+	animation: wpeg-spin .7s linear infinite;
+}
+@keyframes wpeg-spin { to { transform: rotate(360deg); } }
+
+/* State screen (registration closed / fully booked) */
+.wpeg-state { display: grid; gap: 10px; align-content: center; min-height: 100%; }
+
+/* Small label above the form title */
+.wpeg-eyebrow {
+	display: inline-block;
+	margin: 0 0 8px !important;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--wpeg-accent) 18%, #fff);
+	color: #5A3F0B;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+/* Registration complete: message under the stub */
+.wpeg-done {
+	display: grid;
+	justify-items: center;
+	gap: 10px;
+	max-width: 460px;
+	margin: 32px auto 0;
+	text-align: center;
+}
+.wpeg-done:focus { outline: none; }
+.wpeg-done__title { font-family: var(--wpeg-serif); font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--wpeg-ink); }
+.wpeg-done__lead { color: var(--wpeg-muted); font-size: 16px; }
+.wpeg-done__lead strong { color: var(--wpeg-ink); font-weight: 600; overflow-wrap: anywhere; }
+.wpeg-done__note {
+	margin-top: 8px !important;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid var(--wpeg-line);
+	border-radius: 8px;
+	font-size: 15px;
+	color: var(--wpeg-ink);
+}
+.wpeg .wpeg-link {
+	justify-self: center;
+	margin-top: 8px;
+	padding: 6px 0;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--wpeg-primary);
+	background: none;
+	border: 0;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tear animation: the form tears off at the perforation, the stub     */
+/* stays with the attendee. register.js adds the classes in order:    */
+/* is-tearing (tear and fall) → is-torn (final layout) → is-done (stamp) */
+/* ------------------------------------------------------------------ */
+
+/* Torn edge: jagged edge along the perforation */
+.wpeg-reg.is-tearing .wpeg-stub,
+.wpeg-reg.is-torn .wpeg-stub {
+	-webkit-mask:
+		linear-gradient(#000 0 0) left / calc(100% - var(--wpeg-tooth) + 1px) 100% no-repeat,
+		conic-gradient(from 225deg at right, #000 90deg, #0000 0) right / var(--wpeg-tooth) calc(var(--wpeg-tooth) * 2) repeat-y;
+	        mask:
+		linear-gradient(#000 0 0) left / calc(100% - var(--wpeg-tooth) + 1px) 100% no-repeat,
+		conic-gradient(from 225deg at right, #000 90deg, #0000 0) right / var(--wpeg-tooth) calc(var(--wpeg-tooth) * 2) repeat-y;
+}
+.wpeg-reg.is-tearing .wpeg-stub::after,
+.wpeg-reg.is-torn .wpeg-stub::after { display: none; }
+
+.wpeg-reg.is-tearing .wpeg-stub {
+	transform-origin: 0 100%;
+	animation: wpeg-recoil .6s ease-out;
+}
+.wpeg-reg.is-tearing .wpeg-panel {
+	position: relative;
+	z-index: 1;
+	transform-origin: 0 100%;
+	-webkit-mask:
+		linear-gradient(#000 0 0) right / calc(100% - var(--wpeg-tooth) + 1px) 100% no-repeat,
+		conic-gradient(from 45deg at left, #000 90deg, #0000 0) left / var(--wpeg-tooth) calc(var(--wpeg-tooth) * 2) repeat-y;
+	        mask:
+		linear-gradient(#000 0 0) right / calc(100% - var(--wpeg-tooth) + 1px) 100% no-repeat,
+		conic-gradient(from 45deg at left, #000 90deg, #0000 0) left / var(--wpeg-tooth) calc(var(--wpeg-tooth) * 2) repeat-y;
+	animation: wpeg-tear-off .95s forwards;
+	pointer-events: none;
+}
+
+/* Opens from the top first (bottom corner still attached), then falls */
+@keyframes wpeg-tear-off {
+	0%   { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+	34%  { transform: translateX(8px) rotate(3.5deg); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .9, .35); }
+	62%  { opacity: 1; }
+	100% { transform: translate(110px, 300px) rotate(17deg); opacity: 0; }
+}
+@keyframes wpeg-recoil {
+	0%   { transform: none; }
+	30%  { transform: translateX(-3px) rotate(-1deg); }
+	65%  { transform: rotate(.3deg); }
+	100% { transform: none; }
+}
+
+/* Final layout: only the stub and the message below it */
+.wpeg-reg.is-torn .wpeg-ticket { grid-template-columns: var(--wpeg-stub-w, 340px); justify-content: center; }
+.wpeg-reg.is-torn .wpeg-panel { display: none; }
+.wpeg-reg.is-torn .wpeg-stub { border-radius: var(--wpeg-radius) 0 0 var(--wpeg-radius); }
+
+/* "Register someone else": a new form part slides into place */
+.wpeg-reg.is-again .wpeg-panel { animation: wpeg-panel-in .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes wpeg-panel-in { from { opacity: 0; transform: translateX(28px); } }
+
+@media (max-width: 720px) {
+	.wpeg-reg.is-tearing .wpeg-stub,
+	.wpeg-reg.is-torn .wpeg-stub {
+		-webkit-mask:
+			linear-gradient(#000 0 0) top / 100% calc(100% - var(--wpeg-tooth) + 1px) no-repeat,
+			conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--wpeg-tooth) * 2) var(--wpeg-tooth) repeat-x;
+		        mask:
+			linear-gradient(#000 0 0) top / 100% calc(100% - var(--wpeg-tooth) + 1px) no-repeat,
+			conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--wpeg-tooth) * 2) var(--wpeg-tooth) repeat-x;
+		border-radius: var(--wpeg-radius) var(--wpeg-radius) 0 0;
+	}
+	.wpeg-reg.is-tearing .wpeg-stub { transform-origin: 100% 0; animation-name: wpeg-recoil-y; }
+	.wpeg-reg.is-tearing .wpeg-panel {
+		transform-origin: 100% 0;
+		-webkit-mask:
+			linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wpeg-tooth) + 1px) no-repeat,
+			conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / calc(var(--wpeg-tooth) * 2) var(--wpeg-tooth) repeat-x;
+		        mask:
+			linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wpeg-tooth) + 1px) no-repeat,
+			conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / calc(var(--wpeg-tooth) * 2) var(--wpeg-tooth) repeat-x;
+		animation-name: wpeg-tear-off-y;
+	}
+	.wpeg-reg.is-torn .wpeg-ticket { grid-template-columns: 1fr; }
+	.wpeg-reg.is-again .wpeg-panel { animation-name: wpeg-panel-in-y; }
+	@keyframes wpeg-tear-off-y {
+		0%   { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+		34%  { transform: translateY(8px) rotate(-3deg); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .9, .35); }
+		62%  { opacity: 1; }
+		100% { transform: translate(-50px, 340px) rotate(-12deg); opacity: 0; }
+	}
+	@keyframes wpeg-recoil-y {
+		0%   { transform: none; }
+		30%  { transform: translateY(-3px) rotate(.8deg); }
+		100% { transform: none; }
+	}
+	@keyframes wpeg-panel-in-y { from { opacity: 0; transform: translateY(24px); } }
+}
+
+/* Mobile: stub on top, notches on the sides */
+@media (max-width: 720px) {
+	.wpeg-reg { margin: 20px auto; }
+	.wpeg-ticket { grid-template-columns: 1fr; }
+	.wpeg-stub {
+		gap: 28px;
+		padding: 28px 24px 30px;
+		border-radius: var(--wpeg-radius) var(--wpeg-radius) 0 0;
+		-webkit-mask:
+			radial-gradient(circle var(--wpeg-notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+			radial-gradient(circle var(--wpeg-notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+		        mask:
+			radial-gradient(circle var(--wpeg-notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+			radial-gradient(circle var(--wpeg-notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+	}
+	.wpeg-stub::after {
+		top: auto;
+		bottom: 0;
+		left: calc(var(--wpeg-notch) + 8px);
+		right: calc(var(--wpeg-notch) + 8px);
+		width: auto;
+		height: 2px;
+		background: repeating-linear-gradient(to right, rgba(255, 255, 255, .35) 0 6px, transparent 6px 12px);
+	}
+	.wpeg-stub__when { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+	.wpeg-stub__day { font-size: 64px; }
+	.wpeg-stub__place { margin-top: 0 !important; padding-top: 0; border-top: 0; text-align: right; max-width: 50%; }
+	.wpeg-stub__stamp { right: 18px; top: 24px; font-size: 16px; }
+	.wpeg-reg.is-done .wpeg-stub__title { padding-right: 92px; }
+	.wpeg-panel {
+		padding: 28px 22px 26px;
+		border-radius: 0 0 var(--wpeg-radius) var(--wpeg-radius);
+		-webkit-mask:
+			radial-gradient(circle var(--wpeg-notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+			radial-gradient(circle var(--wpeg-notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+		        mask:
+			radial-gradient(circle var(--wpeg-notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+			radial-gradient(circle var(--wpeg-notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+	}
+	.wpeg-row { grid-template-columns: 1fr; gap: 18px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Door check-in (full screen)                                        */
+/* ------------------------------------------------------------------ */
+
+.wpeg-scan {
+	--scan-bg: #0D1424;
+	--scan-surface: #172036;
+	--scan-line: rgba(255, 255, 255, .12);
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	/* Keep the column at screen width; a long event name must not widen the grid. */
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--scan-bg);
+	color: #fff;
+	font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	overflow: hidden;
+	-webkit-user-select: none;
+	user-select: none;
+}
+body:has(.wpeg-scan) { overflow: hidden; }
+.wpeg-scan > * { min-width: 0; }
+
+.wpeg-scan__bar {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: max(16px, env(safe-area-inset-top)) 20px 16px;
+	border-bottom: 1px solid var(--scan-line);
+}
+.wpeg-scan__event { min-width: 0; }
+.wpeg-scan__label { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: rgba(255, 255, 255, .6); }
+.wpeg .wpeg-scan__logout { color: rgba(255, 255, 255, .85); text-decoration: underline; text-underline-offset: 3px; }
+.wpeg .wpeg-scan__logout:hover { color: #fff; }
+.wpeg-scan__title {
+	margin-top: 2px !important;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.wpeg-scan__count { flex: none; text-align: right; font-size: 13px; color: rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
+.wpeg-scan__count strong { display: block; font-size: 28px; line-height: 1; font-weight: 700; color: #fff; }
+.wpeg-scan__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
+.wpeg-scan__progress span { display: block; height: 100%; background: var(--wpeg-accent); transition: width .4s ease; }
+
+.wpeg-scan__main { display: grid; place-content: center; justify-items: center; gap: 18px; padding: 20px; }
+.wpeg-scan__viewport {
+	position: relative;
+	width: min(86vw, 58vh, 440px);
+	aspect-ratio: 1;
+	border-radius: 18px;
+	overflow: hidden;
+	background: #000;
+}
+.wpeg-scan__reader, .wpeg-scan__reader video { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; }
+.wpeg-scan__reader img, .wpeg-scan__reader #qr-shaded-region { display: none !important; }
+.wpeg-scan__frame { position: absolute; inset: 14%; pointer-events: none; }
+.wpeg-scan__frame i { position: absolute; width: 34px; height: 34px; border: 4px solid var(--wpeg-accent); }
+.wpeg-scan__frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.wpeg-scan__frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.wpeg-scan__frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.wpeg-scan__frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.wpeg-scan.is-busy .wpeg-scan__frame i { border-color: #fff; }
+.wpeg-scan__hint { font-size: 15px; color: rgba(255, 255, 255, .72); text-align: center; max-width: 34ch; }
+.wpeg-scan.no-camera .wpeg-scan__hint { color: #fff; }
+.wpeg .wpeg-scan__btn.wpeg-scan__retry { flex: none; min-width: 200px; background: var(--wpeg-accent); border-color: transparent; color: #0D1424; }
+.wpeg-scan__detail { font-size: 12px; color: rgba(255, 255, 255, .45); text-align: center; }
+.wpeg-scan__detail:empty { display: none; }
+
+.wpeg-scan__actions {
+	display: flex;
+	gap: 12px;
+	padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+	border-top: 1px solid var(--scan-line);
+}
+.wpeg .wpeg-scan__btn {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: 1;
+	min-height: 52px;
+	margin: 0;
+	padding: 0 18px;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	color: #fff;
+	background: var(--scan-surface);
+	border: 1px solid var(--scan-line);
+	border-radius: 12px;
+	cursor: pointer;
+	text-transform: none;
+	letter-spacing: normal;
+}
+.wpeg .wpeg-scan__btn:focus-visible { outline: 3px solid var(--wpeg-accent); outline-offset: 2px; }
+.wpeg .wpeg-scan__btn--icon { flex: 0 0 56px; padding: 0; display: grid; place-items: center; }
+.wpeg .wpeg-scan__btn--icon[aria-pressed="false"] { color: rgba(255, 255, 255, .45); }
+.wpeg .wpeg-scan__btn--icon[aria-pressed="false"] [data-wave] { display: none; }
+.wpeg .wpeg-scan__btn--primary { background: var(--wpeg-accent); border-color: transparent; color: #0D1424; }
+
+/* Result screen */
+.wpeg-result {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	padding: max(28px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+	color: #fff;
+	background: #334155;
+	animation: wpeg-in .16s ease-out;
+}
+.wpeg-result[hidden] { display: none; }
+.wpeg-result[data-state="success"] { background: #157347; }
+.wpeg-result[data-state="warning"] { background: #A34A06; }
+.wpeg-result[data-state="error"] { background: #A8211A; }
+@keyframes wpeg-in { from { opacity: 0; transform: scale(.985); } }
+
+.wpeg-result__body { align-self: center; display: grid; gap: 10px; text-align: center; max-width: 560px; margin: 0 auto; }
+.wpeg-result__title { font-size: 20px; font-weight: 600; opacity: .92; }
+.wpeg-result__title::before {
+	content: "";
+	display: block;
+	width: 76px;
+	height: 76px;
+	margin: 0 auto 18px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .16) no-repeat center / 40px;
+}
+.wpeg-result[data-state="success"] .wpeg-result__title::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.wpeg-result[data-state="warning"] .wpeg-result__title::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v8M12 18.5v.5'/%3E%3C/svg%3E"); }
+.wpeg-result[data-state="error"] .wpeg-result__title::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E"); }
+.wpeg-result__photo {
+	justify-self: center;
+	width: 132px;
+	height: 132px;
+	margin-bottom: 4px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: rgba(255, 255, 255, .16);
+	border: 4px solid rgba(255, 255, 255, .85);
+}
+/* With a photo the icon above is hidden; identity is checked against the photo. */
+.wpeg-result.has-photo .wpeg-result__title::before { display: none; }
+.wpeg-result__name { font-size: clamp(30px, 8vw, 48px); font-weight: 700; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
+.wpeg-result__name:empty, .wpeg-result__meta:empty, .wpeg-result__msg:empty { display: none; }
+.wpeg-result__meta { font-size: 18px; opacity: .9; }
+.wpeg-result__msg { margin-top: 6px !important; font-size: 17px; padding: 10px 16px; background: rgba(0, 0, 0, .18); border-radius: 10px; justify-self: center; }
+.wpeg .wpeg-result__next {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	max-width: 560px;
+	min-height: 56px;
+	margin: 0 auto;
+	font: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	color: #1B2232;
+	background: #fff;
+	border: 0;
+	border-radius: 12px;
+	cursor: pointer;
+	text-transform: none;
+}
+.wpeg .wpeg-result__next:focus { outline: none; }
+.wpeg .wpeg-result__next:focus-visible { outline: 3px solid rgba(255, 255, 255, .55); outline-offset: 3px; }
+.wpeg-result__timer { position: absolute; left: 0; bottom: 0; height: 5px; width: 100%; background: rgba(255, 255, 255, .55); transform-origin: left; transform: scaleX(0); }
+.wpeg-result.is-timed .wpeg-result__timer { animation: wpeg-timer var(--wpeg-timer, 1800ms) linear forwards; }
+@keyframes wpeg-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Manual code entry */
+.wpeg-sheet {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 4;
+	display: grid;
+	gap: 12px;
+	padding: 22px 20px max(20px, env(safe-area-inset-bottom));
+	background: var(--scan-surface);
+	border-top: 1px solid var(--scan-line);
+	border-radius: 18px 18px 0 0;
+	box-shadow: 0 -20px 40px rgba(0, 0, 0, .35);
+	animation: wpeg-up .18s ease-out;
+}
+.wpeg-sheet[hidden] { display: none; }
+@keyframes wpeg-up { from { transform: translateY(24px); opacity: 0; } }
+.wpeg-sheet label { font-size: 14px; color: rgba(255, 255, 255, .75); }
+.wpeg .wpeg-sheet__input {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 56px;
+	margin: 0;
+	padding: 0 16px;
+	font: 600 22px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: #fff;
+	background: var(--scan-bg);
+	border: 1px solid var(--scan-line);
+	border-radius: 12px;
+}
+.wpeg .wpeg-sheet__input:focus { outline: none; border-color: var(--wpeg-accent); }
+.wpeg-sheet__actions { display: flex; gap: 12px; }
+
+/* ------------------------------------------------------------------ */
+/* Door staff login                                                   */
+/* ------------------------------------------------------------------ */
+
+.wpeg-auth {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	overflow-y: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+	background: #0D1424;
+	color: #fff;
+	font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wpeg-auth__card {
+	width: 100%;
+	max-width: 420px;
+	display: grid;
+	gap: 22px;
+	padding: 32px 28px 28px;
+	background: #172036;
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: 16px;
+	box-shadow: 0 24px 48px rgba(0, 0, 0, .35);
+}
+.wpeg-auth__org { font-size: 13px; color: rgba(255, 255, 255, .6); }
+.wpeg-auth__title { margin-top: 6px !important; font-size: 26px; font-weight: 700; line-height: 1.2; color: #fff; }
+.wpeg-auth__event { margin-top: 6px !important; display: grid; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.wpeg-auth__event span { font-size: 14px; color: rgba(255, 255, 255, .6); }
+.wpeg-auth__head { padding-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+/* Accent line under the heading: same color as the door screen progress bar */
+.wpeg-auth__head::after { content: ""; display: block; width: 40px; height: 3px; margin-top: 16px; background: var(--wpeg-accent); border-radius: 2px; }
+
+.wpeg-auth__msg { padding: 12px 14px; border-radius: 10px; font-size: 15px; line-height: 1.45; }
+.wpeg-auth__msg--error { background: rgba(220, 38, 38, .16); border: 1px solid rgba(248, 113, 113, .45); color: #FECACA; }
+.wpeg-auth__msg--info { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .9); }
+
+.wpeg-auth__form { display: grid; gap: 16px; }
+.wpeg-auth__field { display: grid; gap: 6px; }
+.wpeg-auth__field label { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .85); }
+.wpeg .wpeg-auth__input {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 52px;
+	margin: 0;
+	padding: 0 14px;
+	font: inherit;
+	font-size: 17px;
+	color: #fff;
+	background: #0D1424;
+	border: 1px solid rgba(255, 255, 255, .18);
+	border-radius: 10px;
+	box-shadow: none;
+}
+.wpeg .wpeg-auth__input:focus { outline: none; border-color: var(--wpeg-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wpeg-accent) 30%, transparent); }
+.wpeg-auth__pw { position: relative; }
+.wpeg-auth__pw .wpeg-auth__input { padding-right: 52px; }
+.wpeg .wpeg-auth__reveal {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	color: rgba(255, 255, 255, .6);
+	background: none;
+	border: 0;
+	border-radius: 8px;
+	cursor: pointer;
+}
+.wpeg .wpeg-auth__reveal[aria-pressed="true"] { color: #fff; }
+.wpeg .wpeg-auth__reveal:focus-visible { outline: 2px solid var(--wpeg-accent); }
+.wpeg-auth__remember { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, .75); cursor: pointer; }
+.wpeg-auth__remember input { width: 20px; height: 20px; margin: 0; accent-color: var(--wpeg-accent); }
+.wpeg .wpeg-auth__submit {
+	-webkit-appearance: none;
+	appearance: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 54px;
+	margin: 4px 0 0;
+	padding: 0 20px;
+	font: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	color: #0D1424;
+	background: var(--wpeg-accent);
+	border: 0;
+	border-radius: 12px;
+	text-decoration: none;
+	text-transform: none;
+	cursor: pointer;
+}
+.wpeg .wpeg-auth__submit:hover { filter: brightness(1.08); color: #0D1424; }
+.wpeg .wpeg-auth__submit:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.wpeg .wpeg-auth__submit[disabled] { opacity: .7; cursor: progress; }
+.wpeg-auth__help { font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, .55); }
+
+@media (prefers-reduced-motion: reduce) {
+	.wpeg *, .wpeg *::before, .wpeg *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+	.wpeg-result.is-timed .wpeg-result__timer { animation: none; }
+}
+
+/* Cloudflare Turnstile */
+.wpeg-turnstile { min-height: 65px; margin: 4px 0 0; }
+.wpeg-turnstile:empty { display: none; }

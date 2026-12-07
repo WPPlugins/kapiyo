@@ -1,0 +1,263 @@
+/* Kapiyo – admin. Scoped styles that match WP admin components. */
+
+.wpeg-admin {
+	--wpeg-primary: #14213D;
+	--wpeg-accent: #B8892B;
+	--wpeg-ink: #1d2327;
+	--wpeg-muted: #646970;
+	--wpeg-line: #dcdcde;
+	--wpeg-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+.wpeg-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wpeg-head .wp-heading-inline { margin-right: 4px; }
+.wpeg-head__link { margin-left: auto; }
+.wpeg-loading { color: var(--wpeg-muted); padding: 24px 0; }
+.wpeg-sep { display: inline-block; width: 1px; height: .9em; margin: 0 10px; background: #c3c4c7; vertical-align: -1px; }
+
+/* Chips */
+.wpeg-chip {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 500;
+	background: #f0f0f1;
+	color: #2c3338;
+	white-space: nowrap;
+}
+.wpeg-chip.is-ok { background: #e6f4ea; color: #1e6b3a; }
+.wpeg-chip.is-warn { background: #fcf0e3; color: #8a4b0a; }
+.wpeg-chip.is-err { background: #fcebea; color: #a3201b; }
+a.wpeg-chip { text-decoration: none; }
+a.wpeg-chip:hover { text-decoration: underline; }
+.wpeg-chip.is-muted { background: #f0f0f1; color: #646970; }
+.wpeg-chip.is-off { background: transparent; color: #8c8f94; box-shadow: inset 0 0 0 1px #dcdcde; }
+
+/* ------------------------------------------------------------------ */
+/* Event list                                                           */
+/* ------------------------------------------------------------------ */
+
+.wpeg-events { display: grid; gap: 14px; margin-top: 16px; }
+
+.wpeg-ev {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr) 220px;
+	grid-template-areas: "date main stats" "date actions actions";
+	background: #fff;
+	border: 1px solid var(--wpeg-line);
+	border-radius: 8px;
+	overflow: hidden;
+}
+.wpeg-ev.is-passive { opacity: .72; }
+
+.wpeg-ev__date {
+	grid-area: date;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 16px 8px;
+	background: var(--wpeg-primary);
+	color: #fff;
+	text-align: center;
+	position: relative;
+}
+/* Perforation between stub and body, echoing the front-end ticket design */
+.wpeg-ev__date::after {
+	content: "";
+	position: absolute;
+	top: 10px;
+	bottom: 10px;
+	right: 0;
+	width: 2px;
+	background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .35) 0 5px, transparent 5px 10px);
+}
+.wpeg-ev__day { font-family: var(--wpeg-serif); font-size: 40px; line-height: 1; color: var(--wpeg-accent); }
+.wpeg-ev__mon { font-size: 12px; opacity: .85; }
+
+.wpeg-ev__main { grid-area: main; padding: 16px 20px 8px; min-width: 0; }
+.wpeg-ev__title { margin: 0 0 4px; font-size: 17px; line-height: 1.35; font-weight: 600; color: var(--wpeg-ink); }
+.wpeg-ev__meta { margin: 0 0 10px; color: var(--wpeg-muted); }
+.wpeg-ev__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.wpeg-ev__stats { grid-area: stats; padding: 16px 20px 8px; border-left: 1px solid #f0f0f1; }
+.wpeg-ev__num { margin: 0 0 8px; color: var(--wpeg-muted); }
+.wpeg-ev__num strong { font-size: 24px; line-height: 1; color: var(--wpeg-ink); margin-right: 2px; font-variant-numeric: tabular-nums; }
+.wpeg-ev__sub { margin: 6px 0 0; font-size: 12px; color: var(--wpeg-muted); }
+.wpeg-meter { height: 6px; border-radius: 3px; background: #f0f0f1; overflow: hidden; }
+.wpeg-meter span { display: block; height: 100%; background: var(--wpeg-accent); }
+
+.wpeg-ev__actions {
+	grid-area: actions;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 10px 20px 14px;
+}
+.wpeg-ev__spacer { flex: 1; }
+.wpeg-ev__actions .button-link { padding: 4px 6px; text-decoration: none; }
+.wpeg-ev__actions .button-link:hover { text-decoration: underline; }
+.wpeg-link-danger, .wpeg-link-danger:hover { color: #b32d2e !important; }
+
+@media (max-width: 960px) {
+	.wpeg-ev { grid-template-columns: 76px 1fr; grid-template-areas: "date main" "date stats" "actions actions"; }
+	.wpeg-ev__stats { border-left: 0; padding-top: 4px; }
+	.wpeg-ev__actions { border-top: 1px solid #f0f0f1; }
+}
+
+.wpeg-empty {
+	margin-top: 8px;
+	padding: 48px 32px;
+	background: #fff;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	text-align: center;
+}
+.wpeg-empty h2 { margin: 0 0 8px; font-size: 20px; }
+.wpeg-empty p { margin: 0 auto 20px; max-width: 46ch; color: var(--wpeg-muted); }
+
+/* ------------------------------------------------------------------ */
+/* Attendees                                                          */
+/* ------------------------------------------------------------------ */
+
+.wpeg-summary {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	flex-wrap: wrap;
+	margin: 16px 0 4px;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid var(--wpeg-line);
+	border-left: 4px solid var(--wpeg-primary);
+	border-radius: 8px;
+}
+.wpeg-summary[hidden] { display: none; }
+.wpeg-summary__ev { flex: 1 1 260px; min-width: 0; }
+.wpeg-summary__ev h2 { margin: 0 0 2px; font-size: 16px; }
+.wpeg-summary__ev p { margin: 0; color: var(--wpeg-muted); }
+.wpeg-summary__nums { display: flex; gap: 28px; margin: 0; }
+.wpeg-summary__nums div { margin: 0; }
+.wpeg-summary__nums dt { font-size: 12px; color: var(--wpeg-muted); }
+.wpeg-summary__nums dd { margin: 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wpeg-summary__nums small { font-size: 13px; font-weight: 400; color: var(--wpeg-muted); }
+
+.wpeg-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 10px; }
+.wpeg-toolbar input[type="search"] { min-width: 260px; }
+.wpeg-toolbar__spacer { flex: 1; }
+
+.wpeg-bulk {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 0 0 10px;
+	padding: 10px 12px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 6px;
+}
+.wpeg-bulk[hidden] { display: none; }
+.wpeg-bulk strong { margin-right: 6px; }
+
+.wpeg-table td, .wpeg-table th { vertical-align: middle; }
+.wpeg-table tr.is-selected td, .wpeg-table tr.is-selected th { background: #f0f6fc; }
+.wpeg-name { display: block; font-size: 14px; }
+.wpeg-mail { display: block; color: var(--wpeg-muted); text-decoration: none; font-size: 13px; }
+.wpeg-mail:hover { text-decoration: underline; }
+.wpeg-sub { display: block; font-size: 12px; color: var(--wpeg-muted); margin-top: 2px; }
+.wpeg-sub--flat { margin-top: 0; color: #2c3338; font-size: 13px; }
+.wpeg-col-actions { text-align: right; white-space: nowrap; }
+.wpeg-col-actions .button, .wpeg-col-actions .button-link { margin-left: 4px; }
+.wpeg-empty-row { padding: 32px 12px !important; text-align: center; color: var(--wpeg-muted); }
+.wpeg-more { text-align: center; }
+.wpeg-table th[hidden] { display: none; }
+
+.wpeg-button-danger.button, .wpeg-button-danger.button:hover { color: #b32d2e; border-color: #b32d2e; }
+.wpeg-dialog .wpeg-button-danger.button { background: #b32d2e; color: #fff; border-color: #b32d2e; }
+
+/* ------------------------------------------------------------------ */
+/* Modal                                                              */
+/* ------------------------------------------------------------------ */
+
+.wpeg-dialog *, .wpeg-dialog *::before, .wpeg-dialog *::after { box-sizing: border-box; }
+.wpeg-dialog {
+	width: min(520px, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+	color: var(--wpeg-ink, #1d2327);
+}
+.wpeg-dialog.is-wide { width: min(680px, calc(100vw - 32px)); }
+.wpeg-dialog::backdrop { background: rgba(20, 24, 33, .55); }
+.wpeg-dialog__form { display: flex; flex-direction: column; max-height: calc(100vh - 64px); }
+.wpeg-dialog__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f0f0f1; }
+.wpeg-dialog__head h2 { margin: 0; font-size: 17px; }
+.wpeg-dialog__x { background: none; border: 0; font-size: 26px; line-height: 1; color: #646970; cursor: pointer; padding: 0 4px; }
+.wpeg-dialog__x:hover { color: #1d2327; }
+.wpeg-dialog__body { padding: 8px 20px 4px; overflow: auto; }
+.wpeg-dialog__body > p { font-size: 14px; }
+.wpeg-dialog__error { margin: 0; padding: 0 20px; color: #b32d2e; }
+.wpeg-dialog__error:empty { display: none; }
+.wpeg-dialog__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid #f0f0f1; background: #f6f7f7; }
+
+.wpeg-fs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 12px 0 8px; padding: 0 0 16px; border: 0; border-bottom: 1px solid #f0f0f1; }
+.wpeg-fs:last-child { border-bottom: 0; }
+.wpeg-fs legend { padding: 0; margin-bottom: 10px; font-weight: 600; font-size: 13px; color: var(--wpeg-primary, #14213D); }
+.wpeg-fs--plain { padding-top: 8px; }
+.wpeg-f { display: grid; gap: 4px; }
+.wpeg-f--full { grid-column: 1 / -1; }
+.wpeg-f > span { font-weight: 500; }
+.wpeg-f input, .wpeg-f select, .wpeg-f textarea { width: 100%; max-width: none; min-height: 36px; }
+.wpeg-f small { color: #646970; line-height: 1.4; }
+.wpeg-check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+.wpeg-code { margin: 4px 0 0; color: #646970; }
+@media (max-width: 600px) { .wpeg-fs { grid-template-columns: 1fr; } }
+
+/* Toast */
+.wpeg-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 24px;
+	z-index: 100100;
+	transform: translateX(-50%);
+	max-width: min(560px, calc(100vw - 32px));
+	padding: 12px 18px;
+	background: #1d2327;
+	color: #fff;
+	border-radius: 6px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+	font-size: 14px;
+}
+.wpeg-toast[hidden] { display: none; }
+.wpeg-toast.is-success { border-left: 4px solid #3fa66b; }
+.wpeg-toast.is-error { border-left: 4px solid #e35b5b; }
+
+/* Activity log */
+.wpeg-log__note { color: var(--wpeg-muted); max-width: 80ch; }
+.wpeg-log .wpeg-toolbar label:not(.screen-reader-text) { color: var(--wpeg-muted); }
+.wpeg-log__count { margin: 4px 0 8px; color: var(--wpeg-muted); }
+.wpeg-log__time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wpeg-log__msg { max-width: 420px; }
+.wpeg-log__table td { vertical-align: top; }
+
+/* Settings */
+.wpeg-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+.wpeg-status.is-ok { background: #e6f4ea; color: #1e6b3a; }
+.wpeg-status.is-off { background: #fcf0e3; color: #8a4b0a; }
+.wpeg-code-block { background: #f6f7f7; border: 1px solid #dcdcde; padding: 10px 14px; border-radius: 4px; max-width: 560px; overflow-x: auto; }
+.wpeg-settings .wpeg-color { display: inline-flex; align-items: center; gap: 8px; margin-right: 20px; }
+.wpeg-settings .wpeg-color input { width: 44px; height: 32px; padding: 2px; }
+
+/* Image picker */
+.wpeg-media__row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wpeg-media__preview { display: inline-flex; align-items: center; justify-content: center; width: 160px; height: 56px; border-radius: 6px; background: #1d2327 repeating-linear-gradient(45deg, #2c3338 0 6px, #1d2327 6px 12px); overflow: hidden; color: #a7aaad; font-size: 12px; }
+.wpeg-media__preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.wpeg-media__clear { color: #b32d2e; }
+

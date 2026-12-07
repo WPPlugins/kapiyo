@@ -1,0 +1,1848 @@
+# Copyright (C) 2026 Levent Sadık Yavuz
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kapiyo 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kapiyo\n"
+"POT-Creation-Date: 2026-12-04 10:36+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: kapiyo\n"
+
+#: assets/js/admin.js:57
+msgid "The action could not be completed."
+msgstr ""
+
+#: assets/js/admin.js:77
+msgid "Close"
+msgstr ""
+
+#: assets/js/admin.js:81 includes/shortcodes.php:346
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/admin.js:82
+msgid "Save"
+msgstr ""
+
+#: assets/js/admin.js:102
+msgid "Please fill in the required fields."
+msgstr ""
+
+#: assets/js/admin.js:133 assets/js/admin.js:629
+msgid "Not selected"
+msgstr ""
+
+#: assets/js/admin.js:134 assets/js/admin.js:635
+msgid "Choose image"
+msgstr ""
+
+#: assets/js/admin.js:135
+msgid "Remove"
+msgstr ""
+
+#: assets/js/admin.js:143
+msgid "From the form"
+msgstr ""
+
+#: assets/js/admin.js:144 includes/helpers.php:290
+msgid "Added by admin"
+msgstr ""
+
+#: assets/js/admin.js:151
+msgid "Inactive"
+msgstr ""
+
+#: assets/js/admin.js:152 includes/shortcodes.php:148
+msgid "Registration closed"
+msgstr ""
+
+#: assets/js/admin.js:153 includes/shortcodes.php:148
+msgid "Fully booked"
+msgstr ""
+
+#: assets/js/admin.js:154
+msgid "Registration open"
+msgstr ""
+
+#: assets/js/admin.js:155
+msgid "QR on"
+msgstr ""
+
+#: assets/js/admin.js:155
+msgid "QR off"
+msgstr ""
+
+#: assets/js/admin.js:156
+msgid "Certificate on"
+msgstr ""
+
+#: assets/js/admin.js:156
+msgid "Certificate off"
+msgstr ""
+
+#: assets/js/admin.js:177 includes/admin.php:15 includes/admin.php:16 includes/admin.php:16 includes/install.php:21
+msgid "Events"
+msgstr ""
+
+#: assets/js/admin.js:178 assets/js/admin.js:301
+msgid "New event"
+msgstr ""
+
+#: assets/js/admin.js:179 includes/admin.php:18 includes/admin.php:18
+msgid "Settings"
+msgstr ""
+
+#: assets/js/admin.js:182
+msgid "Loading events…"
+msgstr ""
+
+#: assets/js/admin.js:194
+msgid "No events yet"
+msgstr ""
+
+#: assets/js/admin.js:195
+msgid "After you create an event, you can publish its registration form and door check-in page with one click."
+msgstr ""
+
+#: assets/js/admin.js:196
+msgid "Create your first event"
+msgstr ""
+
+#: assets/js/admin.js:214
+msgid "No date"
+msgstr ""
+
+#: assets/js/admin.js:227 assets/js/admin.js:349 includes/admin.php:17 includes/admin.php:17 includes/install.php:34
+msgid "Attendees"
+msgstr ""
+
+#: assets/js/admin.js:228 includes/rest.php:748
+msgid "Registration page"
+msgstr ""
+
+#: assets/js/admin.js:228
+msgid "Create registration page"
+msgstr ""
+
+#: assets/js/admin.js:229
+msgid "Door page"
+msgstr ""
+
+#: assets/js/admin.js:229
+msgid "Create door page"
+msgstr ""
+
+#: assets/js/admin.js:230 assets/js/admin.js:468
+msgid "All name badges"
+msgstr ""
+
+#: assets/js/admin.js:233
+msgid "Copy shortcode"
+msgstr ""
+
+#: assets/js/admin.js:233 assets/js/admin.js:246
+msgid "Shortcode"
+msgstr ""
+
+#: assets/js/admin.js:234 assets/js/admin.js:499
+msgid "Edit"
+msgstr ""
+
+#: assets/js/admin.js:235
+msgid "Delete"
+msgstr ""
+
+#: assets/js/admin.js:245
+#, php-format
+msgid "Shortcode copied: %s"
+msgstr ""
+
+#: assets/js/admin.js:265
+msgid "Registration page published."
+msgstr ""
+
+#: assets/js/admin.js:265
+msgid "Door check-in page published."
+msgstr ""
+
+#: assets/js/admin.js:279
+msgid "Basics"
+msgstr ""
+
+#: assets/js/admin.js:280
+msgid "Event name"
+msgstr ""
+
+#: assets/js/admin.js:281 includes/mail.php:58 includes/pdf.php:311
+msgid "Date"
+msgstr ""
+
+#: assets/js/admin.js:282
+msgid "Start time"
+msgstr ""
+
+#: assets/js/admin.js:283 includes/mail.php:60
+msgid "Venue"
+msgstr ""
+
+#: assets/js/admin.js:283
+msgid "e.g. Main Campus, Conference Hall"
+msgstr ""
+
+#: assets/js/admin.js:285 assets/js/admin.js:286 includes/shortcodes.php:108
+msgid "Registration"
+msgstr ""
+
+#: assets/js/admin.js:286
+msgid "Open"
+msgstr ""
+
+#: assets/js/admin.js:286
+msgid "Closed"
+msgstr ""
+
+#: assets/js/admin.js:287
+msgid "Capacity"
+msgstr ""
+
+#: assets/js/admin.js:287
+msgid "Unlimited"
+msgstr ""
+
+#: assets/js/admin.js:288
+msgid "Event status"
+msgstr ""
+
+#: assets/js/admin.js:288
+msgid "Active"
+msgstr ""
+
+#: assets/js/admin.js:288
+msgid "Inactive – registration and door check-in are off"
+msgstr ""
+
+#: assets/js/admin.js:289
+msgid "To stop registrations, change only \"Registration\"; door check-in keeps working on the day of the event."
+msgstr ""
+
+#: assets/js/admin.js:291
+msgid "Name badge and certificate"
+msgstr ""
+
+#: assets/js/admin.js:292
+msgid "QR code check-in"
+msgstr ""
+
+#: assets/js/admin.js:292
+msgid "On"
+msgstr ""
+
+#: assets/js/admin.js:292 assets/js/admin.js:295
+msgid "Off"
+msgstr ""
+
+#: assets/js/admin.js:293
+msgid "Entry ticket email"
+msgstr ""
+
+#: assets/js/admin.js:293
+msgid "Send the QR ticket on registration"
+msgstr ""
+
+#: assets/js/admin.js:293
+msgid "Do not send (badges are handed out)"
+msgstr ""
+
+#: assets/js/admin.js:294
+msgid "Badge label"
+msgstr ""
+
+#: assets/js/admin.js:294 assets/js/admin.js:377 includes/admin-log.php:208 includes/admin-log.php:307 includes/install.php:35 includes/pdf.php:309
+msgid "Attendee"
+msgstr ""
+
+#: assets/js/admin.js:295 includes/pdf.php:236
+msgid "Certificate of attendance"
+msgstr ""
+
+#: assets/js/admin.js:295
+msgid "Email it at check-in"
+msgstr ""
+
+#: assets/js/admin.js:296
+msgid "Signed by"
+msgstr ""
+
+#: assets/js/admin.js:296
+msgid "e.g. Dr. Jane Doe"
+msgstr ""
+
+#: assets/js/admin.js:297
+msgid "Signer title"
+msgstr ""
+
+#: assets/js/admin.js:297 includes/pdf.php:170
+msgid "Organizing Committee Chair"
+msgstr ""
+
+#: assets/js/admin.js:301
+msgid "Edit event"
+msgstr ""
+
+#: assets/js/admin.js:302 assets/js/admin.js:599
+msgid "Save changes"
+msgstr ""
+
+#: assets/js/admin.js:302
+msgid "Create event"
+msgstr ""
+
+#: assets/js/admin.js:315
+msgid "Event updated."
+msgstr ""
+
+#: assets/js/admin.js:315
+msgid "Event created."
+msgstr ""
+
+#: assets/js/admin.js:324
+msgid "Delete event"
+msgstr ""
+
+#: assets/js/admin.js:325 assets/js/admin.js:371 assets/js/admin.js:556
+msgid "Move to trash"
+msgstr ""
+
+#: assets/js/admin.js:328
+#, php-format
+msgid "%s and its generated pages will be moved to the trash. You can restore them from the trash for 30 days."
+msgstr ""
+
+#: assets/js/admin.js:333
+msgid "Event moved to the trash."
+msgstr ""
+
+#: assets/js/admin.js:350 assets/js/admin.js:598
+msgid "New attendee"
+msgstr ""
+
+#: assets/js/admin.js:355 assets/js/admin.js:377 assets/js/admin.js:582 includes/admin-log.php:162 includes/admin-log.php:207 includes/admin-log.php:306 includes/admin.php:287 includes/install.php:22 includes/pdf.php:310
+msgid "Event"
+msgstr ""
+
+#: assets/js/admin.js:356 includes/admin-log.php:164
+msgid "All events"
+msgstr ""
+
+#: assets/js/admin.js:357 assets/js/admin.js:378 assets/js/admin.js:589 includes/admin.php:288
+msgid "Status"
+msgstr ""
+
+#: assets/js/admin.js:358
+msgid "All statuses"
+msgstr ""
+
+#: assets/js/admin.js:358 assets/js/admin.js:465 assets/js/admin.js:493 assets/js/admin.js:591 includes/admin.php:352
+msgid "Checked in"
+msgstr ""
+
+#: assets/js/admin.js:358 assets/js/admin.js:466 assets/js/admin.js:493 assets/js/admin.js:590 includes/admin.php:352
+msgid "Not checked in"
+msgstr ""
+
+#: assets/js/admin.js:359
+msgid "Search"
+msgstr ""
+
+#: assets/js/admin.js:360
+msgid "Search name, email, phone, organization or code"
+msgstr ""
+
+#: assets/js/admin.js:362 includes/admin-log.php:192
+msgid "Download CSV"
+msgstr ""
+
+#: assets/js/admin.js:366
+msgid "Download name badges"
+msgstr ""
+
+#: assets/js/admin.js:367 assets/js/admin.js:497 assets/js/admin.js:552
+msgid "Check in"
+msgstr ""
+
+#: assets/js/admin.js:368 assets/js/admin.js:497 assets/js/admin.js:553
+msgid "Undo check-in"
+msgstr ""
+
+#: assets/js/admin.js:369 assets/js/admin.js:554
+msgid "Send registration email"
+msgstr ""
+
+#: assets/js/admin.js:370 assets/js/admin.js:555
+msgid "Send certificate email"
+msgstr ""
+
+#: assets/js/admin.js:372
+msgid "Clear selection"
+msgstr ""
+
+#: assets/js/admin.js:376
+msgid "Select all"
+msgstr ""
+
+#: assets/js/admin.js:377
+msgid "Organization and job title"
+msgstr ""
+
+#: assets/js/admin.js:378 assets/js/admin.js:464 assets/js/register.js:219 includes/shortcodes.php:83
+msgid "Registered"
+msgstr ""
+
+#: assets/js/admin.js:378
+msgid "Actions"
+msgstr ""
+
+#: assets/js/admin.js:380 assets/js/admin.js:429
+msgid "Loading attendees…"
+msgstr ""
+
+#: assets/js/admin.js:382
+msgid "Show more"
+msgstr ""
+
+#: assets/js/admin.js:481
+msgid "No attendees match your search."
+msgstr ""
+
+#: assets/js/admin.js:482
+msgid "No registrations for this event yet. Registrations appear here once you share the registration page."
+msgstr ""
+
+#: assets/js/admin.js:482
+msgid "No registrations yet."
+msgstr ""
+
+#: assets/js/admin.js:489
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: assets/js/admin.js:498 includes/pdf.php:354 includes/pdf.php:378
+msgid "Name badge"
+msgstr ""
+
+#: assets/js/admin.js:532
+#, php-format
+msgid "Check-in recorded for %s."
+msgstr ""
+
+#: assets/js/admin.js:532
+#, php-format
+msgid "Check-in undone for %s."
+msgstr ""
+
+#: assets/js/admin.js:582
+msgid "Choose"
+msgstr ""
+
+#: assets/js/admin.js:583 includes/admin.php:282 includes/shortcodes.php:167
+msgid "Full name"
+msgstr ""
+
+#: assets/js/admin.js:584 includes/admin.php:159 includes/admin.php:283 includes/shortcodes.php:173
+msgid "Email"
+msgstr ""
+
+#: assets/js/admin.js:585 includes/admin.php:284 includes/shortcodes.php:178
+msgid "Phone"
+msgstr ""
+
+#: assets/js/admin.js:586 includes/admin.php:285 includes/shortcodes.php:185
+msgid "Organization"
+msgstr ""
+
+#: assets/js/admin.js:587 includes/admin.php:286 includes/shortcodes.php:190
+msgid "Job title"
+msgstr ""
+
+#: assets/js/admin.js:593
+msgid "Door code:"
+msgstr ""
+
+#: assets/js/admin.js:594
+msgid "Send the registration confirmation email"
+msgstr ""
+
+#: assets/js/admin.js:598
+msgid "Edit attendee"
+msgstr ""
+
+#: assets/js/admin.js:599
+msgid "Add attendee"
+msgstr ""
+
+#: assets/js/admin.js:610
+msgid "Attendee updated."
+msgstr ""
+
+#: assets/js/admin.js:610
+msgid "Attendee added."
+msgstr ""
+
+#: assets/js/admin.js:634
+msgid "The media library could not be loaded. Reload the page."
+msgstr ""
+
+#: assets/js/admin.js:635
+msgid "Use this image"
+msgstr ""
+
+#: assets/js/admin.js:159
+#, php-format
+msgid "%d failed scan"
+msgid_plural "%d failed scans"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:207
+#, php-format
+msgid "%d person checked in"
+msgid_plural "%d people checked in"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:222
+msgid "registration"
+msgid_plural "registrations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:329
+#, php-format
+msgid "Also move %d attendee record to the trash"
+msgid_plural "Also move %d attendee records to the trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:509
+#, php-format
+msgid "Show more (%d more person)"
+msgid_plural "Show more (%d more people)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:517
+#, php-format
+msgid "%d person selected"
+msgid_plural "%d people selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:552
+#, php-format
+msgid "A check-in will be recorded for %d person. For events with certificates, the certificate email is sent too."
+msgid_plural "A check-in will be recorded for %d people. For events with certificates, the certificate email is sent too."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:553
+#, php-format
+msgid "The check-in record of %d person will be removed."
+msgid_plural "The check-in records of %d people will be removed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:554
+#, php-format
+msgid "The registration confirmation will be sent again to %d person."
+msgid_plural "The registration confirmation will be sent again to %d people."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:555
+#, php-format
+msgid "The certificate email will be sent to %d selected person if they have checked in."
+msgid_plural "The certificate email will be sent to those of the %d selected people who have checked in."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:556
+#, php-format
+msgid "%d attendee record will be moved to the trash."
+msgid_plural "%d attendee records will be moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:566
+#, php-format
+msgid "%d email queued; it will be sent within a few minutes."
+msgid_plural "%d emails queued; they will be sent within a few minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:567
+#, php-format
+msgid "Done for %d person."
+msgid_plural "Done for %d people."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin.js:567
+#, php-format
+msgid "%d skipped."
+msgid_plural "%d skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/register.js:8 includes/rest.php:171
+msgid "Enter your full name."
+msgstr ""
+
+#: assets/js/register.js:9 includes/rest.php:174
+msgid "Enter a valid email address."
+msgstr ""
+
+#: assets/js/register.js:10 includes/rest.php:177
+msgid "Enter your organization."
+msgstr ""
+
+#: assets/js/register.js:11 includes/rest.php:183
+msgid "Enter a valid phone number."
+msgstr ""
+
+#: assets/js/register.js:12 includes/rest.php:188
+msgid "Please accept the privacy notice to continue."
+msgstr ""
+
+#: assets/js/register.js:13
+msgid "This field is required."
+msgstr ""
+
+#: assets/js/register.js:117
+msgid "Sending"
+msgstr ""
+
+#: assets/js/register.js:146
+msgid "The security check is still running. Wait a few seconds and try again."
+msgstr ""
+
+#: assets/js/register.js:191 includes/rest.php:253
+msgid "Your registration could not be saved. Please try again."
+msgstr ""
+
+#: assets/js/register.js:197
+msgid "Could not reach the server. Check your internet connection and try again."
+msgstr ""
+
+#: assets/js/scanner.js:43
+msgid "Hold the code on the badge inside the frame."
+msgstr ""
+
+#: assets/js/scanner.js:97
+msgid "Turn sound off"
+msgstr ""
+
+#: assets/js/scanner.js:97
+msgid "Turn sound on"
+msgstr ""
+
+#: assets/js/scanner.js:136
+msgid "Checking…"
+msgstr ""
+
+#: assets/js/scanner.js:152
+msgid "Session expired"
+msgstr ""
+
+#: assets/js/scanner.js:152
+msgid "Request refused"
+msgstr ""
+
+#: assets/js/scanner.js:153
+msgid "Reload the page and log in again."
+msgstr ""
+
+#: assets/js/scanner.js:158
+msgid "Could not check"
+msgstr ""
+
+#: assets/js/scanner.js:158
+msgid "Server error."
+msgstr ""
+
+#: assets/js/scanner.js:164
+msgid "No connection"
+msgstr ""
+
+#: assets/js/scanner.js:164
+msgid "Could not reach the server. Check the internet connection and scan the badge again."
+msgstr ""
+
+#: assets/js/scanner.js:287
+msgid "The camera only works over HTTPS. Open the page with https://; meanwhile you can type codes or use a handheld scanner."
+msgstr ""
+
+#: assets/js/scanner.js:289
+msgid "Camera permission was not granted. Allow camera access for this site from the icon in the address bar and try again."
+msgstr ""
+
+#: assets/js/scanner.js:291
+msgid "No usable camera was found on this device. You can type codes or use a handheld scanner."
+msgstr ""
+
+#: assets/js/scanner.js:293
+msgid "The camera may be in use by another app (Teams, Zoom, another tab). Close it and try again."
+msgstr ""
+
+#: assets/js/scanner.js:295
+msgid "The QR scanning library could not be loaded. You can type codes or use a handheld scanner."
+msgstr ""
+
+#: assets/js/scanner.js:297
+msgid "The camera did not respond. Accept the browser camera permission prompt and try again."
+msgstr ""
+
+#: assets/js/scanner.js:299
+msgid "The camera could not be started. Try again or type the code."
+msgstr ""
+
+#: assets/js/scanner.js:302
+#, php-format
+msgid "Technical detail: %s"
+msgstr ""
+
+#: assets/js/scanner.js:391 includes/shortcodes.php:318
+msgid "Starting the camera…"
+msgstr ""
+
+#. translators: %s: post title
+#: includes/admin-log.php:15 includes/admin-log.php:15 includes/admin-log.php:151 includes/admin.php:238
+msgid "Activity log"
+msgstr ""
+
+#. translators: %s: post title
+#: includes/admin-log.php:55 includes/admin-log.php:148
+#, php-format
+msgid "%s (in trash)"
+msgstr ""
+
+#: includes/admin-log.php:90
+msgid "Success"
+msgstr ""
+
+#: includes/admin-log.php:91
+msgid "Warning"
+msgstr ""
+
+#: includes/admin-log.php:92
+msgid "Error"
+msgstr ""
+
+#: includes/admin-log.php:99
+msgid "Door (badge)"
+msgstr ""
+
+#: includes/admin-log.php:100 includes/admin.php:172 includes/helpers.php:289
+msgid "Registration form"
+msgstr ""
+
+#: includes/admin-log.php:101
+msgid "Admin"
+msgstr ""
+
+#: includes/admin-log.php:102
+msgid "System"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/admin-log.php:156
+#, php-format
+msgid "Entries are kept for %d days and then deleted automatically. Passwords and full door codes are never stored; only the last 4 characters of scanned codes are kept."
+msgstr ""
+
+#: includes/admin-log.php:169 includes/admin-log.php:205 includes/admin-log.php:303
+msgid "Action"
+msgstr ""
+
+#: includes/admin-log.php:171
+msgid "All actions"
+msgstr ""
+
+#: includes/admin-log.php:176 includes/admin-log.php:206 includes/admin-log.php:305
+msgid "Result"
+msgstr ""
+
+#: includes/admin-log.php:178
+msgid "All results"
+msgstr ""
+
+#: includes/admin-log.php:183
+msgid "From"
+msgstr ""
+
+#: includes/admin-log.php:185
+msgid "To"
+msgstr ""
+
+#: includes/admin-log.php:187
+msgid "Filter"
+msgstr ""
+
+#: includes/admin-log.php:189
+msgid "Clear filters"
+msgstr ""
+
+#: includes/admin-log.php:204 includes/admin-log.php:302 includes/mail.php:59
+msgid "Time"
+msgstr ""
+
+#: includes/admin-log.php:209 includes/admin-log.php:308
+msgid "By"
+msgstr ""
+
+#: includes/admin-log.php:210 includes/admin-log.php:312
+msgid "Details"
+msgstr ""
+
+#: includes/admin-log.php:214
+msgid "No entries match these filters."
+msgstr ""
+
+#. translators: %s: last characters of the code
+#: includes/admin-log.php:223
+#, php-format
+msgid "Code %s"
+msgstr ""
+
+#: includes/admin-log.php:256
+msgid "‹ Previous"
+msgstr ""
+
+#: includes/admin-log.php:257
+msgid "Next ›"
+msgstr ""
+
+#: includes/admin-log.php:271 includes/admin.php:311 includes/pdf.php:354
+msgid "You are not allowed to do this."
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/admin-log.php:288
+#, php-format
+msgid "Activity log: %d rows"
+msgstr ""
+
+#: includes/admin-log.php:304 includes/admin.php:291
+msgid "Source"
+msgstr ""
+
+#: includes/admin-log.php:310
+msgid "Code (last 4)"
+msgstr ""
+
+#: includes/admin-log.php:311
+msgid "Duration (ms)"
+msgstr ""
+
+#. translators: %s: number of entries
+#: includes/admin-log.php:198
+#, php-format
+msgid "%s entry"
+msgid_plural "%s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin.php:15 includes/privacy.php:96
+msgid "Kapiyo"
+msgstr ""
+
+#: includes/admin.php:42
+msgid "Name badges and certificates open as print-ready pages. Print them, or save them as PDF from the print dialog."
+msgstr ""
+
+#: includes/admin.php:77
+msgid "Loading…"
+msgstr ""
+
+#: includes/admin.php:77
+msgid "This page requires JavaScript."
+msgstr ""
+
+#: includes/admin.php:138
+msgid "Kapiyo settings"
+msgstr ""
+
+#: includes/admin.php:142
+msgid "Organization and appearance"
+msgstr ""
+
+#: includes/admin.php:145
+msgid "Organization name"
+msgstr ""
+
+#: includes/admin.php:147
+msgid "Shown on the registration form, emails, name badges and certificates."
+msgstr ""
+
+#: includes/admin.php:150
+msgid "Colors"
+msgstr ""
+
+#: includes/admin.php:152
+msgid "Primary color"
+msgstr ""
+
+#: includes/admin.php:153
+msgid "Accent color"
+msgstr ""
+
+#: includes/admin.php:154
+msgid "The primary color should be dark; white text sits on it. The accent color is used for dates, bands and labels."
+msgstr ""
+
+#: includes/admin.php:162
+msgid "Sender name"
+msgstr ""
+
+#: includes/admin.php:166
+msgid "Sender address"
+msgstr ""
+
+#: includes/admin.php:168
+msgid "Leave empty to use the site default. The address must be authorized with SPF/DKIM, or emails may land in spam. This only affects event emails."
+msgstr ""
+
+#: includes/admin.php:175
+msgid "Privacy notice link"
+msgstr ""
+
+#: includes/admin.php:179
+msgid "Consent checkbox text"
+msgstr ""
+
+#: includes/admin.php:181
+msgid "The checkbox is required; the time of consent is stored with each registration."
+msgstr ""
+
+#: includes/admin.php:184
+msgid "Page layout"
+msgstr ""
+
+#: includes/admin.php:185
+msgid "Show registration pages full screen"
+msgstr ""
+
+#: includes/admin.php:186
+msgid "When on, pages with a registration form open without the theme header, menu and footer. When off, the form appears inside your theme. Door check-in pages always open full screen."
+msgstr ""
+
+#: includes/admin.php:189
+msgid "Required fields"
+msgstr ""
+
+#: includes/admin.php:190
+msgid "Organization is required"
+msgstr ""
+
+#: includes/admin.php:191
+msgid "Phone is required"
+msgstr ""
+
+#: includes/admin.php:194
+msgid "Message after registration"
+msgstr ""
+
+#: includes/admin.php:198
+msgid "Rate limit"
+msgstr ""
+
+#: includes/admin.php:199
+msgid "registrations / 10 minutes / IP"
+msgstr ""
+
+#: includes/admin.php:200
+msgid "On campus and office networks many people share one IP address; raise this for large events. 0 turns the limit off."
+msgstr ""
+
+#: includes/admin.php:213
+msgid "Bot protection (Cloudflare Turnstile)"
+msgstr ""
+
+#: includes/admin.php:216
+msgid "Turnstile is on"
+msgstr ""
+
+#: includes/admin.php:218
+msgid "Turnstile is off"
+msgstr ""
+
+#: includes/admin.php:221
+msgid "Adds Cloudflare's mostly invisible check to the registration form. Create a free widget in the Cloudflare dashboard and paste its keys here. If Cloudflare cannot be reached, registrations are not blocked."
+msgstr ""
+
+#: includes/admin.php:223
+msgid "The keys are defined in wp-config.php."
+msgstr ""
+
+#: includes/admin.php:227
+msgid "Site key"
+msgstr ""
+
+#: includes/admin.php:231
+msgid "Secret key"
+msgstr ""
+
+#: includes/admin.php:233
+msgid "To keep the keys out of the database, define WPEG_TURNSTILE_SITE_KEY and WPEG_TURNSTILE_SECRET in wp-config.php instead."
+msgstr ""
+
+#: includes/admin.php:241
+msgid "Keep for"
+msgstr ""
+
+#: includes/admin.php:242
+msgid "days"
+msgstr ""
+
+#: includes/admin.php:243
+msgid "Door scans, registrations and admin actions are kept for this long and then deleted automatically every day. IP addresses are stored only for staff and admin actions."
+msgstr ""
+
+#: includes/admin.php:257
+msgid "Save settings"
+msgstr ""
+
+#: includes/admin.php:260
+msgid "Door staff"
+msgstr ""
+
+#. translators: 1: link to "Add New User", 2: role name
+#: includes/admin.php:265
+#, php-format
+msgid "The door check-in page can only be used by logged-in staff. For each staff member, %1$s and choose the %2$s role. This role can only use the door screen and cannot open the dashboard. Give each device its own account so you can see who scanned what."
+msgstr ""
+
+#. translators: 1: link to "Add New User", 2: role name
+#: includes/admin.php:266
+msgid "add a new user"
+msgstr ""
+
+#. translators: 1: link to "Add New User", 2: role name
+#: includes/admin.php:267 includes/install.php:60
+msgid "Door Staff"
+msgstr ""
+
+#: includes/admin.php:289
+msgid "Check-in time"
+msgstr ""
+
+#: includes/admin.php:290
+msgid "Registered on"
+msgstr ""
+
+#: includes/admin.php:292
+msgid "Door code"
+msgstr ""
+
+#: includes/admin.php:357
+msgid "Yes"
+msgstr ""
+
+#. translators: %d: number of attendees
+#: includes/admin.php:346
+#, php-format
+msgid "%d attendee"
+msgid_plural "%d attendees"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: username
+#: includes/door-auth.php:116
+#, php-format
+msgid "Locked: too many failed attempts (%s)"
+msgstr ""
+
+#. translators: %s: username
+#: includes/door-auth.php:139
+#, php-format
+msgid "Failed login attempt (%s)"
+msgstr ""
+
+#. translators: %s: username
+#: includes/door-auth.php:153
+#, php-format
+msgid "Account without access: %s"
+msgstr ""
+
+#: includes/door-auth.php:166
+msgid "(stays logged in for 14 days)"
+msgstr ""
+
+#: includes/door-auth.php:201
+msgid "The username or password is incorrect."
+msgstr ""
+
+#: includes/door-auth.php:202
+msgid "Enter your username and password."
+msgstr ""
+
+#: includes/door-auth.php:203
+msgid "Too many failed attempts. Try again in 15 minutes or contact the event manager."
+msgstr ""
+
+#: includes/door-auth.php:204
+msgid "The page has expired. Please enter your details again."
+msgstr ""
+
+#: includes/door-auth.php:205
+msgid "This account cannot use door check-in. Ask the event manager to give your account the \"Door Staff\" role."
+msgstr ""
+
+#: includes/door-auth.php:206
+msgid "You have logged out."
+msgstr ""
+
+#: includes/door-auth.php:226 includes/door-auth.php:272
+msgid "Door check-in"
+msgstr ""
+
+#: includes/door-auth.php:239
+msgid "Username or email"
+msgstr ""
+
+#: includes/door-auth.php:243
+msgid "Password"
+msgstr ""
+
+#: includes/door-auth.php:246 includes/door-auth.php:246
+msgid "Show password"
+msgstr ""
+
+#: includes/door-auth.php:246
+msgid "Hide password"
+msgstr ""
+
+#: includes/door-auth.php:251
+msgid "Keep me logged in on this device for 14 days"
+msgstr ""
+
+#: includes/door-auth.php:252
+msgid "Logging in"
+msgstr ""
+
+#: includes/door-auth.php:252
+msgid "Log in"
+msgstr ""
+
+#: includes/door-auth.php:255
+msgid "Get your account details from the event manager. If you forgot your password, contact the event manager."
+msgstr ""
+
+#. translators: %s: account display name
+#: includes/door-auth.php:277
+#, php-format
+msgid "The account %s cannot use door check-in. Ask the event manager to give your account the \"Door Staff\" role."
+msgstr ""
+
+#. translators: %s: account display name
+#: includes/door-auth.php:280
+msgid "Log in with a different account"
+msgstr ""
+
+#: includes/helpers.php:51
+msgid "I have read the privacy notice on how my personal data is processed for event registration and attendance."
+msgstr ""
+
+#: includes/helpers.php:57
+msgid "Your registration has been received. A confirmation has been sent to your email address."
+msgstr ""
+
+#: includes/helpers.php:206 includes/rest.php:437 includes/rest.php:532 includes/rest.php:638
+msgid "Event not found."
+msgstr ""
+
+#: includes/helpers.php:218
+msgid "This event is closed for new registrations."
+msgstr ""
+
+#: includes/helpers.php:224
+msgid "This event is fully booked."
+msgstr ""
+
+#. translators: Date format for event dates, see https://www.php.net/manual/datetime.format.php
+#: includes/helpers.php:237
+msgid "l, F j, Y"
+msgstr ""
+
+#: includes/log.php:52
+msgid "Door scan"
+msgstr ""
+
+#: includes/log.php:53
+msgid "Form registration"
+msgstr ""
+
+#: includes/log.php:54
+msgid "Checked in from admin"
+msgstr ""
+
+#: includes/log.php:55
+msgid "Check-in undone"
+msgstr ""
+
+#: includes/log.php:56
+msgid "Attendee added"
+msgstr ""
+
+#: includes/log.php:57
+msgid "Attendee updated"
+msgstr ""
+
+#: includes/log.php:58
+msgid "Attendee moved to trash"
+msgstr ""
+
+#: includes/log.php:59
+msgid "Event created"
+msgstr ""
+
+#: includes/log.php:60
+msgid "Event updated"
+msgstr ""
+
+#: includes/log.php:61
+msgid "Event moved to trash"
+msgstr ""
+
+#: includes/log.php:62
+msgid "Page created"
+msgstr ""
+
+#: includes/log.php:63
+msgid "Registration email"
+msgstr ""
+
+#: includes/log.php:64
+msgid "Ticket email"
+msgstr ""
+
+#: includes/log.php:65
+msgid "Certificate email"
+msgstr ""
+
+#: includes/log.php:66
+msgid "Bulk email queued"
+msgstr ""
+
+#: includes/log.php:67
+msgid "CSV exported"
+msgstr ""
+
+#: includes/log.php:68
+msgid "Badges downloaded"
+msgstr ""
+
+#: includes/log.php:69
+msgid "Settings changed"
+msgstr ""
+
+#: includes/log.php:70
+msgid "Door screen login"
+msgstr ""
+
+#: includes/log.php:71
+msgid "Door screen logout"
+msgstr ""
+
+#. translators: %s: comma-separated list of setting keys
+#: includes/log.php:252
+#, php-format
+msgid "Changed: %s"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/mail.php:76
+#, php-format
+msgid "You received this email because you registered for %s."
+msgstr ""
+
+#. translators: %s: attendee name
+#: includes/mail.php:95
+#, php-format
+msgid "Dear %s,"
+msgstr ""
+
+#: includes/mail.php:155
+msgid "You will receive your name badge at the registration desk on the day of the event."
+msgstr ""
+
+#: includes/mail.php:156
+msgid "On the day of the event, just give your name at the registration desk."
+msgstr ""
+
+#: includes/mail.php:158
+msgid "Your registration for the event has been received."
+msgstr ""
+
+#: includes/mail.php:167
+msgid "Add to my calendar"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/mail.php:174
+#, php-format
+msgid "%s – Your registration has been received"
+msgstr ""
+
+#: includes/mail.php:183 includes/mail.php:234 includes/ticket.php:201
+msgid "Sent."
+msgstr ""
+
+#: includes/mail.php:183 includes/mail.php:234 includes/ticket.php:201
+msgid "Not sent (wp_mail failed)."
+msgstr ""
+
+#: includes/mail.php:212
+msgid "Your attendance has been recorded. You can view and download your certificate of attendance from the link below."
+msgstr ""
+
+#: includes/mail.php:218
+msgid "View my certificate"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/mail.php:225
+#, php-format
+msgid "Your certificate of attendance – %s"
+msgstr ""
+
+#: includes/pdf.php:59
+msgid "Several events"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event title
+#: includes/pdf.php:63
+#, php-format
+msgid "Name badge - %1$s - %2$s"
+msgstr ""
+
+#. translators: 1: event title, 2: number of people, 3: date and time
+#: includes/pdf.php:66
+#, php-format
+msgid "Name badges - %1$s - %2$d people - %3$s"
+msgstr ""
+
+#. translators: 1: attendee name, 2: event title
+#: includes/pdf.php:73
+#, php-format
+msgid "Certificate of attendance - %1$s - %2$s"
+msgstr ""
+
+#: includes/pdf.php:97
+msgid "Certificate not found. Make sure the link was copied completely."
+msgstr ""
+
+#: includes/pdf.php:97 includes/pdf.php:101 includes/pdf.php:104
+msgid "Certificate"
+msgstr ""
+
+#: includes/pdf.php:101
+msgid "This event does not issue certificates."
+msgstr ""
+
+#: includes/pdf.php:104
+msgid "The certificate cannot be created because there is no attendance record."
+msgstr ""
+
+#. translators: 1: event title (bold), 2: event date
+#: includes/pdf.php:178
+#, php-format
+msgid "attended %1$s on %2$s."
+msgstr ""
+
+#. translators: %s: event title (bold)
+#: includes/pdf.php:180
+#, php-format
+msgid "attended %s."
+msgstr ""
+
+#: includes/pdf.php:236
+msgid "Save as PDF"
+msgstr ""
+
+#: includes/pdf.php:236
+msgid "In the dialog that opens, choose \"Save as PDF\" as the destination."
+msgstr ""
+
+#: includes/pdf.php:241
+msgid "Certificate of Attendance"
+msgstr ""
+
+#: includes/pdf.php:243
+msgid "This is to certify that"
+msgstr ""
+
+#. translators: %s: certificate number
+#: includes/pdf.php:254
+#, php-format
+msgid "Certificate no: %s"
+msgstr ""
+
+#. translators: %s: site domain
+#: includes/pdf.php:259
+#, php-format
+msgid "Verify at: %s"
+msgstr ""
+
+#: includes/pdf.php:312
+msgid "Certificate no"
+msgstr ""
+
+#: includes/pdf.php:315
+msgid "Certificate verified"
+msgstr ""
+
+#: includes/pdf.php:315 includes/pdf.php:340
+msgid "Certificate not found"
+msgstr ""
+
+#: includes/pdf.php:333
+msgid "This certificate is valid"
+msgstr ""
+
+#: includes/pdf.php:341
+msgid "There is no valid certificate of attendance for this link. Make sure the link is complete, or contact the organizers who issued it."
+msgstr ""
+
+#: includes/pdf.php:378
+msgid "No attendees were selected for badge printing."
+msgstr ""
+
+#: includes/pdf.php:501
+msgid "ATTENDEE"
+msgstr ""
+
+#: includes/pdf.php:540
+msgid "Give your name at the registration desk."
+msgstr ""
+
+#: includes/pdf.php:557
+msgid "Paper"
+msgstr ""
+
+#: includes/pdf.php:558
+msgid "A4, 4 badges per page (A6)"
+msgstr ""
+
+#: includes/pdf.php:559
+msgid "Card printer"
+msgstr ""
+
+#. translators: %d: number of badges
+#: includes/pdf.php:566
+msgid "Print"
+msgstr ""
+
+#. translators: %d: number of badges
+#: includes/pdf.php:567
+msgid "For a PDF file, choose \"Save as PDF\" in the print dialog. Scale must be 100%."
+msgstr ""
+
+#. translators: %d: number of badges
+#: includes/pdf.php:388
+#, php-format
+msgid "%d badge"
+msgid_plural "%d badges"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of badges
+#: includes/pdf.php:565
+#, php-format
+msgid "%d name badge"
+msgid_plural "%d name badges"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/privacy.php:31 includes/privacy.php:48 includes/privacy.php:67
+msgid "Event registrations"
+msgstr ""
+
+#: includes/privacy.php:94
+msgid "When you register for an event, we store the details you enter in the registration form (such as your name, email address, phone number, organization and job title), the time you gave consent, and the time you checked in at the event. We use them to manage your registration, check you in at the door and send your certificate of attendance."
+msgstr ""
+
+#: includes/privacy.php:95
+msgid "If bot protection is enabled, the registration form loads Cloudflare Turnstile, which receives your IP address and browser information to tell people from bots."
+msgstr ""
+
+#: includes/rest.php:138
+msgid "The form was submitted too quickly. Please try again in a few seconds."
+msgstr ""
+
+#: includes/rest.php:152
+msgid "Too many registration attempts from this connection. Please try again in 10 minutes."
+msgstr ""
+
+#: includes/rest.php:180
+msgid "Organization or job title is too long."
+msgstr ""
+
+#: includes/rest.php:185
+msgid "Enter your phone number."
+msgstr ""
+
+#. translators: %s: reason
+#: includes/rest.php:217
+#, php-format
+msgid "Rejected: %s"
+msgstr ""
+
+#: includes/rest.php:231
+msgid "The system is busy right now. Please try again in a few seconds."
+msgstr ""
+
+#: includes/rest.php:282
+msgid "This email address is already registered for this event."
+msgstr ""
+
+#: includes/rest.php:285
+msgid "This email is already registered."
+msgstr ""
+
+#: includes/rest.php:309
+msgid "Registration received."
+msgstr ""
+
+#: includes/rest.php:440
+msgid "The event is inactive. Door check-in is not available."
+msgstr ""
+
+#: includes/rest.php:450
+msgid "Invalid code"
+msgstr ""
+
+#: includes/rest.php:451
+msgid "The scanned code does not belong to this system."
+msgstr ""
+
+#. translators: %s: event title
+#: includes/rest.php:473 includes/ticket.php:96 includes/ticket.php:145
+msgid "Ticket not found"
+msgstr ""
+
+#. translators: %s: scanned code
+#: includes/rest.php:475
+#, php-format
+msgid "There is no registration for this code. Scanned code: %s"
+msgstr ""
+
+#: includes/rest.php:493
+msgid "Ticket for another event"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/rest.php:495
+#, php-format
+msgid "This badge belongs to \"%s\"."
+msgstr ""
+
+#. translators: %s: time of the first check-in
+#: includes/rest.php:509
+#, php-format
+msgid "First check-in: %s"
+msgstr ""
+
+#. translators: %s: time of the first check-in
+#: includes/rest.php:511
+msgid "This badge was scanned before."
+msgstr ""
+
+#: includes/rest.php:515
+msgid "Already checked in"
+msgstr ""
+
+#: includes/rest.php:523
+msgid "Check-in confirmed"
+msgstr ""
+
+#: includes/rest.php:571
+msgid "The event you are trying to edit was not found."
+msgstr ""
+
+#: includes/rest.php:576
+msgid "Event name is required."
+msgstr ""
+
+#: includes/rest.php:596
+msgid "The event could not be saved."
+msgstr ""
+
+#: includes/rest.php:694 includes/rest.php:719
+msgid "Invalid parameter."
+msgstr ""
+
+#. translators: 1: event title. Page titles for the generated pages.
+#: includes/rest.php:730
+#, php-format
+msgid "%s – Registration"
+msgstr ""
+
+#. translators: 1: event title. Page titles for the generated pages.
+#: includes/rest.php:730
+#, php-format
+msgid "%s – Door Check-in"
+msgstr ""
+
+#: includes/rest.php:740
+msgid "The page could not be created."
+msgstr ""
+
+#: includes/rest.php:748
+msgid "Door check-in page"
+msgstr ""
+
+#: includes/rest.php:785
+msgid "Attendee not found."
+msgstr ""
+
+#: includes/rest.php:794
+msgid "Name, a valid email address and an event are required."
+msgstr ""
+
+#: includes/rest.php:797
+msgid "This email is already registered for this event."
+msgstr ""
+
+#: includes/rest.php:812
+msgid "The attendee could not be saved."
+msgstr ""
+
+#. translators: %s: removed check-in time
+#: includes/rest.php:871 includes/rest.php:952
+#, php-format
+msgid "Removed check-in time: %s"
+msgstr ""
+
+#: includes/rest.php:887
+msgid "Invalid action."
+msgstr ""
+
+#. translators: %s: removed check-in time
+#: includes/rest.php:932 includes/rest.php:952
+msgid "Bulk action"
+msgstr ""
+
+#. translators: %d: number of attendees
+#: includes/rest.php:671
+#, php-format
+msgid "(with %d attendee)"
+msgid_plural "(with %d attendees)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of people
+#: includes/rest.php:900
+#, php-format
+msgid "Certificate email to %d person"
+msgid_plural "Certificate emails to %d people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of people
+#: includes/rest.php:902
+#, php-format
+msgid "Registration email to %d person"
+msgid_plural "Registration emails to %d people"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/shortcodes.php:100 includes/shortcodes.php:260
+msgid "Event not found"
+msgstr ""
+
+#: includes/shortcodes.php:100
+msgid "The event_id in the shortcode does not match an event. (Only administrators see this notice.)"
+msgstr ""
+
+#: includes/shortcodes.php:109
+msgid "You will receive a confirmation email when your registration is complete."
+msgstr ""
+
+#: includes/shortcodes.php:110
+msgid "Complete registration"
+msgstr ""
+
+#: includes/shortcodes.php:127
+msgid "Privacy notice"
+msgstr ""
+
+#: includes/shortcodes.php:132
+msgid "(optional)"
+msgstr ""
+
+#: includes/shortcodes.php:152
+msgid "All places for this event have been taken."
+msgstr ""
+
+#: includes/shortcodes.php:153
+msgid "This event is no longer accepting registrations."
+msgstr ""
+
+#: includes/shortcodes.php:154
+msgid "If you have questions, please contact the organizers."
+msgstr ""
+
+#: includes/shortcodes.php:206
+msgid "Website"
+msgstr ""
+
+#: includes/shortcodes.php:226
+msgid "You are registered"
+msgstr ""
+
+#: includes/shortcodes.php:228
+msgid "Register another person"
+msgstr ""
+
+#: includes/shortcodes.php:260
+msgid "The event_id in the shortcode does not match an event."
+msgstr ""
+
+#: includes/shortcodes.php:270
+msgid "Event inactive"
+msgstr ""
+
+#: includes/shortcodes.php:270
+msgid "Door check-in is not available while the event is inactive. Make the event active in the admin."
+msgstr ""
+
+#: includes/shortcodes.php:279
+msgid "This event does not use QR codes"
+msgstr ""
+
+#: includes/shortcodes.php:279
+msgid "You can confirm check-ins from the attendee list in the admin."
+msgstr ""
+
+#. translators: %s: staff member's display name
+#: includes/shortcodes.php:302
+#, php-format
+msgid "Staff: %s"
+msgstr ""
+
+#. translators: %s: staff member's display name
+#: includes/shortcodes.php:305
+msgid "Log out"
+msgstr ""
+
+#: includes/shortcodes.php:309
+msgid "inside"
+msgstr ""
+
+#: includes/shortcodes.php:319
+msgid "Start camera"
+msgstr ""
+
+#: includes/shortcodes.php:324
+msgid "Type code"
+msgstr ""
+
+#: includes/shortcodes.php:325
+msgid "Sound"
+msgstr ""
+
+#: includes/shortcodes.php:338
+msgid "Next badge"
+msgstr ""
+
+#: includes/shortcodes.php:343
+msgid "Code on the badge"
+msgstr ""
+
+#: includes/shortcodes.php:347
+msgid "Check"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/ticket.php:96
+#, php-format
+msgid "My entry ticket – %s"
+msgstr ""
+
+#: includes/ticket.php:134
+msgid "Entry QR code"
+msgstr ""
+
+#: includes/ticket.php:137
+msgid "You have checked in"
+msgstr ""
+
+#: includes/ticket.php:139
+msgid "Show this code to the staff at the entrance. If it does not scan, turn up your screen brightness."
+msgstr ""
+
+#: includes/ticket.php:146
+msgid "Make sure the link is complete. If the problem continues, give your name at the registration desk."
+msgstr ""
+
+#: includes/ticket.php:174
+msgid "You are already registered for this event with this email address. Your entry ticket is below."
+msgstr ""
+
+#: includes/ticket.php:175
+msgid "Your registration for the event has been received. Your entry ticket is below."
+msgstr ""
+
+#: includes/ticket.php:177
+msgid "At the entrance, open the ticket and show the QR code to the staff. If the QR does not scan, staff can type the code below."
+msgstr ""
+
+#: includes/ticket.php:185
+msgid "Open my entry ticket"
+msgstr ""
+
+#. translators: %s: event title
+#: includes/ticket.php:192
+#, php-format
+msgid "%s – Your entry ticket"
+msgstr ""
+
+#: includes/ticket.php:201
+msgid "Resent."
+msgstr ""
+
+#: includes/turnstile.php:89
+msgid "The security check is not complete. Wait a few seconds and try again."
+msgstr ""
+
+#: includes/turnstile.php:92
+msgid "The security check is not complete."
+msgstr ""
+
+#: includes/turnstile.php:116
+msgid "Turnstile could not be reached; the check was skipped."
+msgstr ""
+
+#: includes/turnstile.php:136
+msgid "The Turnstile secret key is invalid. The check was skipped."
+msgstr ""
+
+#. translators: %s: Cloudflare error codes
+#: includes/turnstile.php:148
+#, php-format
+msgid "Rejected: Turnstile check failed (%s)."
+msgstr ""
+
+#: includes/turnstile.php:153
+msgid "The security check failed. Reload the page and try again."
+msgstr ""
+
+#: includes/turnstile.php:156
+msgid "The security check failed."
+msgstr ""
