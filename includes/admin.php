@@ -136,6 +136,7 @@ function wpeg_render_settings_page() {
 	?>
 	<div class="wrap wpeg-settings">
 		<h1><?php esc_html_e( 'Kapiyo settings', 'kapiyo' ); ?></h1>
+		<?php wpeg_render_pro_card(); ?>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'wpeg_settings_group' ); ?>
 

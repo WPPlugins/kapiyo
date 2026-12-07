@@ -19,6 +19,7 @@ if ( $wpeg_admin ) {
 }
 delete_option( 'wpeg_settings' );
 delete_option( 'wpeg_version' );
+delete_metadata( 'user', 0, 'wpeg_pro_notice_dismissed', '', true );
 
 // The activity log is operational data and is removed with the plugin.
 global $wpdb;

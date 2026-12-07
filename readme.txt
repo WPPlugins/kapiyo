@@ -4,7 +4,7 @@ Tags: event registration, check-in, qr code, name badge, certificate
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,7 +41,7 @@ Kapiyo runs the whole day of an event from WordPress: people register on a form,
 
 **Kapiyo Pro**
 
-A separate paid add-on adds on-site (walk-in) registration with a printable poster, a read-only registration report for organizers, designed certificate and badge templates, extra registration fields and real PDF downloads. Kapiyo works fully without it.
+A separate paid add-on adds on-site (walk-in) registration with a printable poster, a read-only registration report for organizers, designed certificate and badge templates, extra registration fields and real PDF downloads. Kapiyo works fully without it. Plans and details: [kapiyo.net](https://kapiyo.net/).
 
 == Installation ==
 
@@ -104,6 +104,10 @@ Privacy policy: https://policies.google.com/privacy
 
 == Changelog ==
 
+= 1.1.0 =
+* Settings link on the Plugins screen.
+* Information about Kapiyo Pro on the settings page and a one-time, dismissible note on the Events screen. Neither is shown when Kapiyo Pro is active.
+
 = 1.0.1 =
 * Name badges now always open as a print preview first. When a PDF library is available (for example with Kapiyo Pro), the preview has a Download PDF button.
 * Fixed: in PDF files each badge spilled onto a second page.
@@ -112,6 +116,9 @@ Privacy policy: https://policies.google.com/privacy
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a Settings link on the Plugins screen.
 
 = 1.0.1 =
 Name badges open as a preview first, and PDF badges no longer spill onto a second page.

@@ -261,3 +261,10 @@ a.wpeg-chip:hover { text-decoration: underline; }
 .wpeg-media__preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .wpeg-media__clear { color: #b32d2e; }
 
+
+/* Kapiyo Pro card on the settings page (hidden when Pro is active). */
+.wpeg-pro-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; max-width: 900px; margin: 16px 0 8px; padding: 16px 20px; background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #C9962E; border-radius: 4px; }
+.wpeg-pro-card h2 { margin: 0 0 6px; font-size: 15px; }
+.wpeg-pro-card ul { margin: 0; padding-left: 18px; list-style: disc; columns: 2 280px; column-gap: 28px; }
+.wpeg-pro-card li { margin: 0 0 4px; }
+.wpeg-pro-card p { margin: 0; }

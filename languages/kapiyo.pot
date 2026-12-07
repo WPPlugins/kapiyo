@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kapiyo 1.0.1\n"
+"Project-Id-Version: Kapiyo 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kapiyo\n"
 "POT-Creation-Date: 2026-12-04 10:36+0000\n"
 "MIME-Version: 1.0\n"
@@ -1853,4 +1853,40 @@ msgstr ""
 
 #: includes/turnstile.php:156
 msgid "The security check failed."
+msgstr ""
+
+#: includes/upsell.php
+msgid "Get Pro"
+msgstr ""
+
+#: includes/upsell.php
+msgid "Kapiyo Pro"
+msgstr ""
+
+#: includes/upsell.php
+msgid "Walk-in registration at the door, with a printable QR poster"
+msgstr ""
+
+#: includes/upsell.php
+msgid "A read-only registration report for organizers"
+msgstr ""
+
+#: includes/upsell.php
+msgid "Certificate and name badge templates with your own design"
+msgstr ""
+
+#: includes/upsell.php
+msgid "One-click PDF downloads for badges and certificates"
+msgstr ""
+
+#: includes/upsell.php
+msgid "See Pro plans"
+msgstr ""
+
+#: includes/upsell.php
+msgid "Expecting guests without a registration? Kapiyo Pro adds walk-in registration at the door, organizer reports and one-click PDF badges and certificates."
+msgstr ""
+
+#: includes/upsell.php
+msgid "Don't show again"
 msgstr ""

@@ -3,7 +3,7 @@
  * Plugin Name:       Kapiyo
  * Plugin URI:        https://wordpress.org/plugins/kapiyo/
  * Description:       Event registration forms, QR code door check-in for multiple staff at once, name badges and verifiable attendance certificates.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Levent Sadık Yavuz
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPEG_VERSION', '1.0.1' );
+define( 'WPEG_VERSION', '1.1.0' );
 define( 'WPEG_FILE', __FILE__ );
 define( 'WPEG_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WPEG_URL', plugin_dir_url( __FILE__ ) );
@@ -39,6 +39,7 @@ require_once WPEG_DIR . 'includes/shortcodes.php';
 require_once WPEG_DIR . 'includes/canvas.php';
 require_once WPEG_DIR . 'includes/door-auth.php';
 require_once WPEG_DIR . 'includes/privacy.php';
+require_once WPEG_DIR . 'includes/upsell.php';
 
 register_activation_hook( __FILE__, 'wpeg_install' );
 
